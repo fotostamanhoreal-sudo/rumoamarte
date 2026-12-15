@@ -101,7 +101,7 @@
                 <p class="text-stone-400 text-sm">Material objetivo com marcos esperados, riscos e pontos de atenção.</p>
             </div>
 
-            <form id="lead-form" action="https://formspree.io/f/mnpprlpo" method="POST" class="bg-stone-900/80 border border-stone-700 rounded-2xl p-8 shadow-xl">
+            <form data-material="mapa.html" id="lead-form" action="https://formspree.io/f/mnpprlpo" method="POST" class="bg-stone-900/80 border border-stone-700 rounded-2xl p-8 shadow-xl">
                 <input type="hidden" name="_subject" value="Novo lead - Rumo a Marte">
                 <input type="hidden" name="origem" value="rumoamarte.com.br">
                 <input type="text" name="_gotcha" style="display:none">
@@ -126,11 +126,12 @@
                 </button>
 
                 <p class="text-xs text-stone-500 text-center mt-4">Seus dados estão seguros. Não enviamos spam.</p>
-            </form>
+            <input type="hidden" name="material" value="mapa.html">
+</form>
 
             <div id="success-message" class="hidden mt-6 p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-center">
                 <p class="text-green-400 font-medium">✓ Recebido com sucesso!</p>
-                <p class="text-stone-400 text-sm mt-1">Em breve você receberá o material no seu e-mail.</p>
+                <p class="text-stone-400 text-sm mt-1">O material abre nesta hora. Guarde o link.</p>
             </div>
         </div>
     </section>
@@ -180,6 +181,21 @@
             }
         });
     </script>
+
+
+<script>
+document.querySelectorAll("form[action*='formspree.io']").forEach(function (form) {
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = form.querySelector("button");
+    if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
+    var destino = form.getAttribute("data-material");
+    fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      .catch(function () {})
+      .then(function () { window.location.href = destino; });
+  });
+});
+</script>
 
 </body>
 </html>
